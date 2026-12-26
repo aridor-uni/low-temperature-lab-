@@ -1,0 +1,1079 @@
+PhysDAQ session metadata
+========================
+schema_version: 6
+software_version: 0.26.1
+started_utc: 2026-12-09T15:12:54.267146+00:00
+started_local: 2026-12-09T17:12:54.265846+02:00
+filename_date_format: DD_MM_YYYY_HH_MM_SS (acquisition computer local time)
+files:
+  data.csv: experiment 09_12_2026_17_12_54_acquisition_only_data.csv
+  metadata.txt: experiment 09_12_2026_17_12_54_acquisition_only_metadata.txt
+  metadata.csv: experiment 09_12_2026_17_12_54_acquisition_only_metadata.csv
+  measurements.csv: experiment 09_12_2026_17_12_54_acquisition_only_measurements.csv
+  events.txt: experiment 09_12_2026_17_12_54_acquisition_only_events.txt
+state: cancelled
+definition:
+  type: acquisition
+  name: Acquisition only
+  timeout_s: None
+acquisition:
+  channels:
+    [0]: b1/multimeter.voltage_dc
+    [1]: b1/multimeter.voltage_ac
+    [2]: b1/multimeter.current_dc
+    [3]: b1/multimeter.current_ac
+    [4]: b1/multimeter.resistance
+    [5]: b1/multimeter.resistance_4wire
+    [6]: b1/multimeter.frequency
+    [7]: b1/multimeter.period
+    [8]: b1/multimeter.continuity
+    [9]: b1/multimeter.diode
+    [10]: b1/multimeter.voltage_ratio
+    [11]: b1/multimeter2.voltage_ratio
+    [12]: b1/multimeter2.diode
+    [13]: b1/multimeter2.continuity
+    [14]: b1/multimeter2.period
+    [15]: b1/multimeter2.frequency
+    [16]: b1/multimeter2.resistance_4wire
+    [17]: b1/multimeter2.resistance
+    [18]: b1/multimeter2.current_ac
+    [19]: b1/multimeter2.current_dc
+    [20]: b1/multimeter2.voltage_ac
+    [21]: b1/multimeter2.voltage_dc
+  mode: maximum-throughput
+instruments:
+  b1/multimeter:
+    endpoint: http://127.0.0.1:8765
+    display_name: b1/multimeter1-Agilent-34401A [GPIB0::23::INSTR]
+    capabilities:
+      id: multimeter
+      model: Agilent 34401A
+      cryostat: False
+      session_cryostat: False
+      resource: GPIB0::23::INSTR
+      connected: True
+      identity: HEWLETT-PACKARD,34401A,0,7-5-2
+      simulated: False
+      parameters:
+        measurement_function:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: voltage_dc
+            [1]: voltage_ac
+            [2]: current_dc
+            [3]: current_ac
+            [4]: resistance
+            [5]: resistance_4wire
+            [6]: frequency
+            [7]: period
+            [8]: continuity
+            [9]: diode
+            [10]: voltage_ratio
+          kind: str
+          description: 
+        autozero:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: off
+            [1]: on
+          kind: str
+          description: 
+        ac_bandwidth:
+          unit: Hz
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 3
+            [1]: 20
+            [2]: 200
+          kind: number
+          description: 
+        math_enabled:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: Disable for absolute readings
+        voltage_dc_range:
+          unit: V
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.1
+            [1]: 1
+            [2]: 10
+            [3]: 100
+            [4]: 1000
+          kind: number
+          description: 
+        voltage_dc_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        voltage_ac_range:
+          unit: V
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.1
+            [1]: 1
+            [2]: 10
+            [3]: 100
+            [4]: 750
+          kind: number
+          description: 
+        voltage_ac_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        current_dc_range:
+          unit: A
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.01
+            [1]: 0.1
+            [2]: 1
+            [3]: 3
+          kind: number
+          description: 
+        current_dc_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        current_ac_range:
+          unit: A
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 1
+            [1]: 3
+          kind: number
+          description: 
+        current_ac_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        resistance_range:
+          unit: ohm
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 100
+            [1]: 1000
+            [2]: 10000
+            [3]: 100000
+            [4]: 1000000
+            [5]: 10000000
+            [6]: 100000000
+          kind: number
+          description: 
+        resistance_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        resistance_4wire_range:
+          unit: ohm
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 100
+            [1]: 1000
+            [2]: 10000
+            [3]: 100000
+            [4]: 1000000
+            [5]: 10000000
+            [6]: 100000000
+          kind: number
+          description: 
+        resistance_4wire_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        frequency_range:
+          unit: V
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.1
+            [1]: 1
+            [2]: 10
+            [3]: 100
+            [4]: 750
+          kind: number
+          description: 
+        frequency_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        period_range:
+          unit: V
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.1
+            [1]: 1
+            [2]: 10
+            [3]: 100
+            [4]: 750
+          kind: number
+          description: 
+        period_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        voltage_dc_nplc:
+          unit: PLC
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.02
+            [1]: 0.2
+            [2]: 1
+            [3]: 10
+            [4]: 100
+          kind: number
+          description: 
+        current_dc_nplc:
+          unit: PLC
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.02
+            [1]: 0.2
+            [2]: 1
+            [3]: 10
+            [4]: 100
+          kind: number
+          description: 
+        resistance_nplc:
+          unit: PLC
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.02
+            [1]: 0.2
+            [2]: 1
+            [3]: 10
+            [4]: 100
+          kind: number
+          description: 
+        resistance_4wire_nplc:
+          unit: PLC
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.02
+            [1]: 0.2
+            [2]: 1
+            [3]: 10
+            [4]: 100
+          kind: number
+          description: 
+      channels:
+        voltage_dc: V
+        voltage_ac: V
+        current_dc: A
+        current_ac: A
+        resistance: ohm
+        resistance_4wire: ohm
+        frequency: Hz
+        period: s
+        continuity: ohm
+        diode: V
+        voltage_ratio: 
+      native_sweeps: (empty)
+      busy: False
+      fault: None
+    initial_parameters:
+      measurement_function: current_dc
+      autozero: on
+      ac_bandwidth: 20.0
+      math_enabled: False
+      voltage_dc_range: 0.1
+      voltage_dc_autorange: True
+      voltage_ac_range: 10.0
+      voltage_ac_autorange: True
+      current_dc_range: 0.01
+      current_dc_autorange: True
+      current_ac_range: 1.0
+      current_ac_autorange: True
+      resistance_range: 100000000.0
+      resistance_autorange: True
+      resistance_4wire_range: 100000000.0
+      resistance_4wire_autorange: True
+      frequency_range: 10.0
+      frequency_autorange: True
+      period_range: 10.0
+      period_autorange: True
+      voltage_dc_nplc: 10.0
+      current_dc_nplc: 10.0
+      resistance_nplc: 10.0
+      resistance_4wire_nplc: 10.0
+    acquisition_channels:
+      voltage_dc:
+        unit: V
+        kind: number
+        source: measurement
+      voltage_ac:
+        unit: V
+        kind: number
+        source: measurement
+      current_dc:
+        unit: A
+        kind: number
+        source: measurement
+      current_ac:
+        unit: A
+        kind: number
+        source: measurement
+      resistance:
+        unit: ohm
+        kind: number
+        source: measurement
+      resistance_4wire:
+        unit: ohm
+        kind: number
+        source: measurement
+      frequency:
+        unit: Hz
+        kind: number
+        source: measurement
+      period:
+        unit: s
+        kind: number
+        source: measurement
+      continuity:
+        unit: ohm
+        kind: number
+        source: measurement
+      diode:
+        unit: V
+        kind: number
+        source: measurement
+      voltage_ratio:
+        unit: 
+        kind: number
+        source: measurement
+      config:measurement_function:
+        unit: 
+        kind: str
+        source: configuration
+        parameter: measurement_function
+      config:autozero:
+        unit: 
+        kind: str
+        source: configuration
+        parameter: autozero
+      config:ac_bandwidth:
+        unit: Hz
+        kind: number
+        source: configuration
+        parameter: ac_bandwidth
+      config:math_enabled:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: math_enabled
+      config:voltage_dc_range:
+        unit: V
+        kind: number
+        source: configuration
+        parameter: voltage_dc_range
+      config:voltage_dc_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: voltage_dc_autorange
+      config:voltage_ac_range:
+        unit: V
+        kind: number
+        source: configuration
+        parameter: voltage_ac_range
+      config:voltage_ac_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: voltage_ac_autorange
+      config:current_dc_range:
+        unit: A
+        kind: number
+        source: configuration
+        parameter: current_dc_range
+      config:current_dc_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: current_dc_autorange
+      config:current_ac_range:
+        unit: A
+        kind: number
+        source: configuration
+        parameter: current_ac_range
+      config:current_ac_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: current_ac_autorange
+      config:resistance_range:
+        unit: ohm
+        kind: number
+        source: configuration
+        parameter: resistance_range
+      config:resistance_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: resistance_autorange
+      config:resistance_4wire_range:
+        unit: ohm
+        kind: number
+        source: configuration
+        parameter: resistance_4wire_range
+      config:resistance_4wire_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: resistance_4wire_autorange
+      config:frequency_range:
+        unit: V
+        kind: number
+        source: configuration
+        parameter: frequency_range
+      config:frequency_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: frequency_autorange
+      config:period_range:
+        unit: V
+        kind: number
+        source: configuration
+        parameter: period_range
+      config:period_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: period_autorange
+      config:voltage_dc_nplc:
+        unit: PLC
+        kind: number
+        source: configuration
+        parameter: voltage_dc_nplc
+      config:current_dc_nplc:
+        unit: PLC
+        kind: number
+        source: configuration
+        parameter: current_dc_nplc
+      config:resistance_nplc:
+        unit: PLC
+        kind: number
+        source: configuration
+        parameter: resistance_nplc
+      config:resistance_4wire_nplc:
+        unit: PLC
+        kind: number
+        source: configuration
+        parameter: resistance_4wire_nplc
+  b1/multimeter2:
+    endpoint: http://127.0.0.1:8765
+    display_name: b1/multimeter2-Agilent-34401A [GPIB0::22::INSTR]
+    capabilities:
+      id: multimeter2
+      model: Agilent 34401A
+      cryostat: False
+      session_cryostat: False
+      resource: GPIB0::22::INSTR
+      connected: True
+      identity: HEWLETT-PACKARD,34401A,0,7-5-2
+      simulated: False
+      parameters:
+        measurement_function:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: voltage_dc
+            [1]: voltage_ac
+            [2]: current_dc
+            [3]: current_ac
+            [4]: resistance
+            [5]: resistance_4wire
+            [6]: frequency
+            [7]: period
+            [8]: continuity
+            [9]: diode
+            [10]: voltage_ratio
+          kind: str
+          description: 
+        autozero:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: off
+            [1]: on
+          kind: str
+          description: 
+        ac_bandwidth:
+          unit: Hz
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 3
+            [1]: 20
+            [2]: 200
+          kind: number
+          description: 
+        math_enabled:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: Disable for absolute readings
+        voltage_dc_range:
+          unit: V
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.1
+            [1]: 1
+            [2]: 10
+            [3]: 100
+            [4]: 1000
+          kind: number
+          description: 
+        voltage_dc_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        voltage_ac_range:
+          unit: V
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.1
+            [1]: 1
+            [2]: 10
+            [3]: 100
+            [4]: 750
+          kind: number
+          description: 
+        voltage_ac_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        current_dc_range:
+          unit: A
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.01
+            [1]: 0.1
+            [2]: 1
+            [3]: 3
+          kind: number
+          description: 
+        current_dc_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        current_ac_range:
+          unit: A
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 1
+            [1]: 3
+          kind: number
+          description: 
+        current_ac_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        resistance_range:
+          unit: ohm
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 100
+            [1]: 1000
+            [2]: 10000
+            [3]: 100000
+            [4]: 1000000
+            [5]: 10000000
+            [6]: 100000000
+          kind: number
+          description: 
+        resistance_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        resistance_4wire_range:
+          unit: ohm
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 100
+            [1]: 1000
+            [2]: 10000
+            [3]: 100000
+            [4]: 1000000
+            [5]: 10000000
+            [6]: 100000000
+          kind: number
+          description: 
+        resistance_4wire_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        frequency_range:
+          unit: V
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.1
+            [1]: 1
+            [2]: 10
+            [3]: 100
+            [4]: 750
+          kind: number
+          description: 
+        frequency_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        period_range:
+          unit: V
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.1
+            [1]: 1
+            [2]: 10
+            [3]: 100
+            [4]: 750
+          kind: number
+          description: 
+        period_autorange:
+          unit: 
+          writable: True
+          minimum: None
+          maximum: None
+          choices: None
+          kind: bool
+          description: 
+        voltage_dc_nplc:
+          unit: PLC
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.02
+            [1]: 0.2
+            [2]: 1
+            [3]: 10
+            [4]: 100
+          kind: number
+          description: 
+        current_dc_nplc:
+          unit: PLC
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.02
+            [1]: 0.2
+            [2]: 1
+            [3]: 10
+            [4]: 100
+          kind: number
+          description: 
+        resistance_nplc:
+          unit: PLC
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.02
+            [1]: 0.2
+            [2]: 1
+            [3]: 10
+            [4]: 100
+          kind: number
+          description: 
+        resistance_4wire_nplc:
+          unit: PLC
+          writable: True
+          minimum: None
+          maximum: None
+          choices:
+            [0]: 0.02
+            [1]: 0.2
+            [2]: 1
+            [3]: 10
+            [4]: 100
+          kind: number
+          description: 
+      channels:
+        voltage_dc: V
+        voltage_ac: V
+        current_dc: A
+        current_ac: A
+        resistance: ohm
+        resistance_4wire: ohm
+        frequency: Hz
+        period: s
+        continuity: ohm
+        diode: V
+        voltage_ratio: 
+      native_sweeps: (empty)
+      busy: False
+      fault: None
+    initial_parameters:
+      measurement_function: voltage_dc
+      autozero: on
+      ac_bandwidth: 20.0
+      math_enabled: False
+      voltage_dc_range: 0.1
+      voltage_dc_autorange: True
+      voltage_ac_range: 10.0
+      voltage_ac_autorange: True
+      current_dc_range: 1.0
+      current_dc_autorange: True
+      current_ac_range: 1.0
+      current_ac_autorange: True
+      resistance_range: 100.0
+      resistance_autorange: False
+      resistance_4wire_range: 100.0
+      resistance_4wire_autorange: False
+      frequency_range: 0.1
+      frequency_autorange: True
+      period_range: 0.1
+      period_autorange: True
+      voltage_dc_nplc: 10.0
+      current_dc_nplc: 10.0
+      resistance_nplc: 10.0
+      resistance_4wire_nplc: 10.0
+    acquisition_channels:
+      voltage_dc:
+        unit: V
+        kind: number
+        source: measurement
+      voltage_ac:
+        unit: V
+        kind: number
+        source: measurement
+      current_dc:
+        unit: A
+        kind: number
+        source: measurement
+      current_ac:
+        unit: A
+        kind: number
+        source: measurement
+      resistance:
+        unit: ohm
+        kind: number
+        source: measurement
+      resistance_4wire:
+        unit: ohm
+        kind: number
+        source: measurement
+      frequency:
+        unit: Hz
+        kind: number
+        source: measurement
+      period:
+        unit: s
+        kind: number
+        source: measurement
+      continuity:
+        unit: ohm
+        kind: number
+        source: measurement
+      diode:
+        unit: V
+        kind: number
+        source: measurement
+      voltage_ratio:
+        unit: 
+        kind: number
+        source: measurement
+      config:measurement_function:
+        unit: 
+        kind: str
+        source: configuration
+        parameter: measurement_function
+      config:autozero:
+        unit: 
+        kind: str
+        source: configuration
+        parameter: autozero
+      config:ac_bandwidth:
+        unit: Hz
+        kind: number
+        source: configuration
+        parameter: ac_bandwidth
+      config:math_enabled:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: math_enabled
+      config:voltage_dc_range:
+        unit: V
+        kind: number
+        source: configuration
+        parameter: voltage_dc_range
+      config:voltage_dc_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: voltage_dc_autorange
+      config:voltage_ac_range:
+        unit: V
+        kind: number
+        source: configuration
+        parameter: voltage_ac_range
+      config:voltage_ac_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: voltage_ac_autorange
+      config:current_dc_range:
+        unit: A
+        kind: number
+        source: configuration
+        parameter: current_dc_range
+      config:current_dc_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: current_dc_autorange
+      config:current_ac_range:
+        unit: A
+        kind: number
+        source: configuration
+        parameter: current_ac_range
+      config:current_ac_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: current_ac_autorange
+      config:resistance_range:
+        unit: ohm
+        kind: number
+        source: configuration
+        parameter: resistance_range
+      config:resistance_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: resistance_autorange
+      config:resistance_4wire_range:
+        unit: ohm
+        kind: number
+        source: configuration
+        parameter: resistance_4wire_range
+      config:resistance_4wire_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: resistance_4wire_autorange
+      config:frequency_range:
+        unit: V
+        kind: number
+        source: configuration
+        parameter: frequency_range
+      config:frequency_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: frequency_autorange
+      config:period_range:
+        unit: V
+        kind: number
+        source: configuration
+        parameter: period_range
+      config:period_autorange:
+        unit: 
+        kind: bool
+        source: configuration
+        parameter: period_autorange
+      config:voltage_dc_nplc:
+        unit: PLC
+        kind: number
+        source: configuration
+        parameter: voltage_dc_nplc
+      config:current_dc_nplc:
+        unit: PLC
+        kind: number
+        source: configuration
+        parameter: current_dc_nplc
+      config:resistance_nplc:
+        unit: PLC
+        kind: number
+        source: configuration
+        parameter: resistance_nplc
+      config:resistance_4wire_nplc:
+        unit: PLC
+        kind: number
+        source: configuration
+        parameter: resistance_4wire_nplc
+columns:
+  [0]: timestamp_utc
+  [1]: elapsed_s
+  [2]: sample_device
+  [3]: sample_started_utc
+  [4]: sample_started_elapsed_s
+  [5]: sample_quality
+  [6]: measurement_id
+  [7]: measurement_timestamp_utc
+  [8]: phase
+  [9]: step
+  [10]: context_revision
+  [11]: end_context_revision
+  [12]: end_phase
+  [13]: cycle_duration_s
+  [14]: matrix_mapping
+  [15]: matrix_cycle
+  [16]: sample_devices
+  [17]: b1/multimeter.sample_elapsed_s
+  [18]: b1/multimeter.sample_timestamp_utc
+  [19]: b1/multimeter2.sample_elapsed_s
+  [20]: b1/multimeter2.sample_timestamp_utc
+  [21]: b1/multimeter.voltage_dc
+  [22]: b1/multimeter.voltage_ac
+  [23]: b1/multimeter.current_dc
+  [24]: b1/multimeter.current_ac
+  [25]: b1/multimeter.resistance
+  [26]: b1/multimeter.resistance_4wire
+  [27]: b1/multimeter.frequency
+  [28]: b1/multimeter.period
+  [29]: b1/multimeter.continuity
+  [30]: b1/multimeter.diode
+  [31]: b1/multimeter.voltage_ratio
+  [32]: b1/multimeter2.voltage_ratio
+  [33]: b1/multimeter2.diode
+  [34]: b1/multimeter2.continuity
+  [35]: b1/multimeter2.period
+  [36]: b1/multimeter2.frequency
+  [37]: b1/multimeter2.resistance_4wire
+  [38]: b1/multimeter2.resistance
+  [39]: b1/multimeter2.current_ac
+  [40]: b1/multimeter2.current_dc
+  [41]: b1/multimeter2.voltage_ac
+  [42]: b1/multimeter2.voltage_dc
+rows: 324
+configuration_record: instruments.initial_parameters contains the pre-run readback of every parameter for each participating device. The human-readable events and measurements files record subsequent control commands, readbacks, sweeps and manual reconfiguration with timestamps. Settings channels are optional.
+matrix_record: Matrix groups publish all selected source parameters together after settling, with per-device sample timestamps. Virtual columns are sparse and only contain fresh values for that row’s mapping. Sampling time is a minimum; incomplete groups on cancellation or failure are discarded. Completed, cancelled and failed runs retain the last relay state.
+timing: Acquisition workers run without a programmed interval. Each non-matrix row is one device completion; each matrix row is one complete mapping group. Other device values are held latest, with per-device timestamps. Context is captured at query start; end_context_revision flags boundaries crossed during I/O.
+null_values: No snapshot yet, another matrix mapping, overrange, undefined ratio, or source output off. See sample_quality.
+durability: Buffered writes are flushed and synced at least every 0.5 seconds while samples arrive, and on close. A hard crash can lose the unflushed tail.
+error: Stopped by user
+cleanup_errors: (empty)
+items:
+  [0]:
+    type: measurement
+    name: Acquisition only
+    measurement_id: m0001
+    started_utc: 2026-12-09T15:12:54.276950+00:00
+    started_elapsed_s: 1.0875967999963905
+    state: cancelled
+    effective_timeout_s: None
+    ended_utc: 2026-12-09T15:15:19.760411+00:00
+ended_utc: 2026-12-09T15:15:19.760465+00:00

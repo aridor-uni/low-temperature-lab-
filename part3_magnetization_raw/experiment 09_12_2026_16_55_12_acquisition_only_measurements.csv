@@ -1,0 +1,31 @@
+timestamp_utc,elapsed_s,event,measurement_id,measurement_timestamp_utc,phase,step,details
+2026-12-09T14:55:12.848034+00:00,1.146263500006171,acquisition_started,,,starting,,"channels:
+  [0]: b1/multimeter.voltage_dc
+  [1]: b1/multimeter.voltage_ac
+  [2]: b1/multimeter.current_dc
+  [3]: b1/multimeter.current_ac
+  [4]: b1/multimeter.resistance
+  [5]: b1/multimeter.resistance_4wire
+  [6]: b1/multimeter.frequency
+  [7]: b1/multimeter.period
+  [8]: b1/multimeter.continuity
+  [9]: b1/multimeter.diode
+  [10]: b1/multimeter.voltage_ratio
+  [11]: b1/multimeter2.voltage_ratio
+  [12]: b1/multimeter2.diode
+  [13]: b1/multimeter2.continuity
+  [14]: b1/multimeter2.period
+  [15]: b1/multimeter2.frequency
+  [16]: b1/multimeter2.resistance_4wire
+  [17]: b1/multimeter2.resistance
+  [18]: b1/multimeter2.current_ac
+  [19]: b1/multimeter2.current_dc
+  [20]: b1/multimeter2.voltage_ac
+  [21]: b1/multimeter2.voltage_dc"
+2026-12-09T14:55:12.848826+00:00,1.1470569000011892,measurement_started,m0001,2026-12-09T14:55:12.848801+00:00,preparing,,"type: acquisition
+name: Acquisition only
+timeout_s: None"
+2026-12-09T14:55:12.848862+00:00,1.147093000006862,measurement_timeout,m0001,2026-12-09T14:55:12.848801+00:00,preparing,,seconds: None
+2026-12-09T14:57:16.432193+00:00,124.73042370000621,acquisition_stopped,m0001,2026-12-09T14:55:12.848801+00:00,acquiring,,"state: cancelled
+error: Stopped by user
+cleanup_errors: (empty)"
