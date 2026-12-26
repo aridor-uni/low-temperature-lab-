@@ -78,7 +78,7 @@ Draws the R_Sn(H) up-sweeps at all 17 temperatures and the map of R_Sn in the (T
 **`part3_magnetization/magnetization_analysis.py`**
 For each of the six runs, interpolates the magnet current onto the pickup-voltage timestamps, removes the zero-field voltage offset and integrates the voltage in time to obtain a signal proportional to −M(H). It then extracts H_c1 of the Type II core (maximum of −M on the up-sweep) and H_c of the Pb core on the up- and down-sweeps (where −M crosses halfway between its peak and its normal-state level).
 - Input: `data/part3_magnetization_raw/` (the script lists the 12 files it uses with their run labels).
-- Output (console): the critical fields of all runs (Table IV), plus two diagnostic figures in `part3_magnetization/output/`.
+- Output (console): the critical fields of all runs (Table II), plus two diagnostic figures in `part3_magnetization/output/`.
 - Run: `python magnetization_analysis.py`
 
 **`part3_magnetization/pb_fit_and_figures.py`**
