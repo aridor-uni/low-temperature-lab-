@@ -156,7 +156,7 @@ def plot_pb(fine, coarse, H0):
 def main():
     OUT.mkdir(exist_ok=True)
     rows = [ma.extract_pair_metrics(p) for p in ma.ALL_PAIRS]
-    # H_c,avg rounded to 1 Gauss, i.e. exactly the values printed in Table IV.
+    # H_c,avg rounded to 1 Gauss, i.e. exactly the values printed in Table II.
     fine = {"T": np.array([r["T_nom"] for r in rows[:3]]),
             "Hc": np.round([r["Hc_I_avg"] for r in rows[:3]])}
     coarse = {"T": np.array([r["T_nom"] for r in rows[3:5]]),

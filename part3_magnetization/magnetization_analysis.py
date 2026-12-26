@@ -7,7 +7,7 @@ setpoints (fine and coarse He-4 vapor-pressure manometers).
 
 Outputs:
     1. Console summary table of H_c1 (Type II) and H_c up/down/average (Type I)
-       for all six runs -> Table IV of the report.
+       for all six runs -> Table II of the report.
     2. magnetization_check_22K_fine.png and full_experiment_summary.png:
        diagnostic figures (not used in the final report).
     3. A fine-gauge-only parabolic fit and coarse-gauge offset estimate
