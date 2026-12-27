@@ -51,7 +51,7 @@ Fits the zero-field resistive transition of the Sn film with R(T) = a₀ + (a₁
 - Output: T_c and width of the lower step (step B) of the transition.
 
 **`part1_thermometry_and_Tc/plot_part1_figure.py`**
-Repeats the two fits above, draws Fig. 3 (carbon resistance with the self-heated 1 mA readings, calibration residuals, and the two-step zero-field transition of the film), and prints the self-heating estimate of Sec. IV A (power, effective thermal resistance, heating at 100 µA).
+Repeats the two fits above, draws Fig. 3 (carbon resistance with the self-heated 1 mA readings, calibration residuals, and the two-step zero-field transition of the film), and prints the power dissipated in the carbon resistor by the 1 mA and 100 µA test currents (Sec. IV A).
 - Input: the lab log and `carbon.xlsx`, `SN.xlsx`.
 - Output: `part1_thermometry_and_Tc/output/fig_part1.pdf` (Fig. 3).
 - Run: `python plot_part1_figure.py`
@@ -82,8 +82,8 @@ For each of the six runs, interpolates the magnet current onto the pickup-voltag
 - Run: `python magnetization_analysis.py`
 
 **`part3_magnetization/pb_fit_and_figures.py`**
-Uses the critical fields of `magnetization_analysis.py` (rounded to 1 Gauss as printed in Table II) to fit the parabolic law H_c = H_c0[1 − (T/T_c)²] to the three fine-manometer runs of the Pb core with T_c fixed at 7.19 K (pure Pb) and at 8.9 K (lab manual), and inverts the law to obtain the temperatures T_Pb of Runs 4 and 5. It also estimates the demagnetization factor N of the Pb core from the ratio of the intermediate-state spike to the Meissner baseline of the pickup voltage, N = 1/(1 + ratio). For Fig. 6 the voltage offset V₀ is taken from the hold at H_max, and −M(H) is normalized to unit slope in the Meissner regime (100–400 Gauss of the up-sweep).
-- Output (console): H_c0 for each T_c, T_Pb of Runs 4–5 (Table II) and N for Runs 1–5 (Sec. IV D).
+Uses the critical fields of `magnetization_analysis.py` (rounded to 1 Gauss as printed in Table II) to fit the parabolic law H_c = H_c0[1 − (T/T_c)²] to the three fine-manometer runs of the Pb core with T_c fixed at 7.19 K (pure Pb) and at 8.9 K (lab manual), and inverts the law to obtain the temperatures T_Pb of Runs 4 and 5. For Fig. 6 the voltage offset V₀ is taken from the hold at H_max, and −M(H) is normalized to unit slope in the Meissner regime (100–400 Gauss of the up-sweep).
+- Output (console): H_c0 for each T_c and T_Pb of Runs 4–5 (Table II).
 - Output (figures): `part3_magnetization/output/fig_part3_magnetization.pdf` (Fig. 6) and `fig_part3_pb.pdf` (Fig. 7).
 - Run: `python pb_fit_and_figures.py`
 
