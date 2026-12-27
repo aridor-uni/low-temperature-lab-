@@ -1,13 +1,11 @@
 """
-Part III - Pb core: parabolic law, Pb thermometry, demagnetization estimate, report figures
+Part III - Pb core: parabolic law, Pb thermometry, report figures
 ============================================================================================
 Uses the critical fields extracted by magnetization_analysis.py (same folder) and produces:
 
     1. Console output: the numbers quoted in the report
          - Pb parabolic-law amplitude with T_c fixed at 7.19 K (and at 8.9 K), run by run;
-         - the temperatures T_Pb that the Pb core indicates for Runs 4 and 5;
-         - the demagnetization factor N of the Pb core from the ratio of the
-           intermediate-state spike to the Meissner baseline of the pickup voltage.
+         - the temperatures T_Pb that the Pb core indicates for Runs 4 and 5.
     2. output/fig_part3_magnetization.pdf  (Fig. 6): pickup voltage and -M(H), Run 2 (2.20 K)
     3. output/fig_part3_pb.pdf             (Fig. 7): H_c of the Pb core vs T^2
 
@@ -73,14 +71,13 @@ def process_run(path):
                 hold=(t[i0] - t[0], t[i1] - t[0]), meissner=m)
 
 
-def demag_estimate(r):
-    """Meissner baseline, intermediate-state spike, and N = 1/(1 + spike/|baseline|)."""
+def spike_and_baseline(r):
+    """Meissner signal (median in 100-400 G) and the flux-entry spike at H_c of the pickup voltage."""
     base = float(np.median(r["V"][r["meissner"]]))
     up = np.where(r["up"])[0]
     j = up[int(np.argmax(r["V"][up]))]
     spike = float(r["V"][j])
-    ratio = spike / abs(base)
-    return dict(base=base, spike=spike, H_spike=float(r["H"][j]), ratio=ratio, N=1.0 / (1.0 + ratio),
+    return dict(base=base, spike=spike, H_spike=float(r["H"][j]),
                 step=r["rate"] * r["dt"])
 
 
@@ -114,12 +111,12 @@ def plot_magnetization(metrics_run2):
         b.set_ylabel("$-M$ [Gauss]")
         b.legend(frameon=False, loc="upper left")
     # Pb pickup: mark the Meissner baseline and the intermediate-state spike used for N
-    d = demag_estimate(r1)
+    d = spike_and_baseline(r1)
     a = ax[1, 0]
     a.axhline(d["base"], color=INK, lw=0.6, ls=":")
-    a.text(0.02, 0.06, "Meissner baseline %.0f $\\mu$V" % d["base"], transform=a.transAxes, fontsize=7.5)
+    a.text(0.02, 0.06, "Meissner signal %.0f $\\mu$V" % d["base"], transform=a.transAxes, fontsize=7.5)
     jt = r1["t"][r1["up"]][int(np.argmax(r1["V"][r1["up"]]))]
-    a.annotate("intermediate-state\nspike %.0f $\\mu$V" % d["spike"], xy=(jt, d["spike"]),
+    a.annotate("flux entry at $H_c$\n%.0f $\\mu$V" % d["spike"], xy=(jt, d["spike"]),
                xytext=(2, d["spike"] * 0.62), fontsize=7.5, ha="left",
                arrowprops=dict(arrowstyle="-", color=INK, lw=0.6))
     fig.tight_layout(pad=0.3, h_pad=0.6, w_pad=0.8)
@@ -135,9 +132,9 @@ def plot_pb(fine, coarse, H0):
     a.plot(T2, parabola(np.sqrt(T2), H0, TC_BULK_PB), color=INK, lw=1.1,
            label="$H_{c0}$ = %.0f G, $T_c$ = 7.19 K" % H0)
     a.errorbar(fine["T"] ** 2, fine["Hc"], yerr=SIGMA_HC, fmt="o", ms=4, color=BLUE, capsize=1.5, lw=0.8,
-               label="Runs 1-3 (fine gauge)")
+               label="Runs 1-3")
     a.errorbar(coarse["T"] ** 2, coarse["Hc"], yerr=SIGMA_HC, fmt="s", ms=4, mfc="white", color=ORANGE,
-               capsize=1.5, lw=0.8, label="Runs 4-5, coarse gauge reading")
+               capsize=1.5, lw=0.8, label="Runs 4-5, thermometer reading")
     a.errorbar(coarse["T_Pb"] ** 2, coarse["Hc"], yerr=SIGMA_HC, fmt="s", ms=4, color=ORANGE, capsize=1.5,
                lw=0.8, label="Runs 4-5, at $T_{\\mathrm{Pb}}$")
     for x0, x1, y in zip(coarse["T"] ** 2, coarse["T_Pb"] ** 2, coarse["Hc"]):
@@ -170,16 +167,10 @@ def main():
         results[Tc] = (H0, dH0, T)
         print(f"T_c = {Tc} K:  H_c0 = {H0:.0f} +/- {dH0:.0f} G  "
               f"(Runs 1-3 separately: {', '.join(f'{x:.0f}' for x in per_run)} G)")
-        print(f"   T_Pb Run 4 = {T[0]:.2f} +/- {dT[0]:.2f} K (gauge {coarse['T'][0]} K), "
-              f"Run 5 = {T[1]:.2f} +/- {dT[1]:.2f} K (gauge {coarse['T'][1]} K)")
+        print(f"   T_Pb Run 4 = {T[0]:.2f} +/- {dT[0]:.2f} K (reading {coarse['T'][0]} K), "
+              f"Run 5 = {T[1]:.2f} +/- {dT[1]:.2f} K (reading {coarse['T'][1]} K)")
     H0 = results[TC_BULK_PB][0]
     print(f"Amplitude deficit: 1 - {H0:.0f}/{HC0_BULK_PB:.0f} = {1 - H0 / HC0_BULK_PB:.3f}")
-
-    print("Demagnetization estimate from the Pb pickup voltage (up-sweeps):")
-    for p in ma.ALL_PAIRS[:5]:
-        d = demag_estimate(process_run(ma.DATA_DIR / p[4]))
-        print(f"   {p[0]:<20s} baseline {d['base']:6.1f} uV, spike {d['spike']:6.1f} uV at {d['H_spike']:5.0f} G, "
-              f"ratio {d['ratio']:5.1f} -> N = {d['N']:.3f}   (field step per sample {d['step']:.0f} G)")
 
     coarse["T_Pb"] = results[TC_BULK_PB][2]
     plot_magnetization(rows[1])
