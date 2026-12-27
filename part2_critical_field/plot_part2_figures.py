@@ -100,7 +100,7 @@ def plot_map(df_all, R_N, Tc_pts, Hc_pts, A_pow):
     b.plot(Tg, powerlaw(A_pow, Tg), color=ORANGE, lw=1.4, label="power-law fit")
     b.plot(Tc_pts, Hc_pts, "o", ms=4, color=BLUE, mec="white", mew=0.6, label="$H_c$ ($R = R_{\\mathrm{th}}$)")
     b.set_xlim(2.35, 4.26); b.set_ylim(0, K * 1.40)
-    b.set_xlabel("bath temperature $T$ [K]")
+    b.set_xlabel("temperature $T$ [K]")
     b.set_ylabel("applied field $H$ [Gauss]")
     b.set_title("(b) $R_{\\mathrm{Sn}}(T, H)$", loc="left")
     b.grid(False)
@@ -134,7 +134,7 @@ def plot_hc(T, dT, H, dH, A_pow, A_sqrt, A_par, hc_380, dhc_380):
                label="thin film")
     b.errorbar(T + 0.008, H - parabola(A_par, T), yerr=dH, fmt="s", ms=3.5, mfc="white", color=GREY,
                capsize=1.5, lw=0.8, label="parabolic")
-    b.set_xlabel("bath temperature $T$ [K]")
+    b.set_xlabel("temperature $T$ [K]")
     b.set_ylabel("data $-$ fit [Gauss]")
     b.set_title("(b) residuals", loc="left")
     b.legend(frameon=False, loc="upper left", ncol=3, columnspacing=0.8, handletextpad=0.3)
